@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, UserCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 export default function About() {
   const [leadStatement, setLeadStatement] = useState(
     PORTFOLIO_DATA.about.leadStatement
   );
   const [body, setBody] = useState(PORTFOLIO_DATA.about.body);
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -40,9 +47,14 @@ export default function About() {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
 
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D6D1C4] mb-12 lg:mb-16">
-          <span className="font-mono-label text-xs tracking-[0.16em] text-[#171717] uppercase font-semibold">
-            {PORTFOLIO_DATA.about.sectionNumber}
-          </span>
+          <HeadingTriggerRow
+            icon={UserCheck}
+            label={PORTFOLIO_DATA.about.sectionNumber}
+            active={active}
+            triggerProps={triggerProps}
+            labelClassName="font-mono-label text-xs tracking-[0.16em] text-[#171717] uppercase font-semibold"
+            className="mb-0"
+          />
           <span className="font-mono-label text-[11px] tracking-[0.18em] text-[#D52E2E] uppercase font-medium">
             {PORTFOLIO_DATA.about.microLabel}
           </span>
@@ -58,10 +70,10 @@ export default function About() {
             className="lg:col-span-6"
           >
             <h2 className="font-display uppercase leading-[0.9] tracking-tight text-[clamp(3.25rem,7vw,6.25rem)] text-[#171717]">
-              <span className="block">CURIOUS</span>
-              <span className="block">ABOUT HOW</span>
-              <span className="block text-[#D52E2E]">BUSINESS</span>
-              <span className="block">WORKS.</span>
+              <AnimatedHeadingLine active={active} shiftX={6}>CURIOUS</AnimatedHeadingLine>
+              <AnimatedHeadingLine active={active} shiftX={10} delay={0.03}>ABOUT HOW</AnimatedHeadingLine>
+              <AnimatedHeadingLine active={active} shiftX={14} delay={0.06} className="block text-[#D52E2E]">BUSINESS</AnimatedHeadingLine>
+              <AnimatedHeadingLine active={active} shiftX={18} delay={0.09}>WORKS.</AnimatedHeadingLine>
             </h2>
           </motion.div>
 
@@ -72,17 +84,23 @@ export default function About() {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 lg:pt-3 flex flex-col justify-between gap-8"
           >
-            <div className="space-y-6 max-w-xl">
-              <p className="text-xl sm:text-2xl font-semibold leading-[1.4] tracking-tight text-[#171717]">
-                {leadStatement}
-              </p>
+            <AnimatedAssociatedText
+              active={active}
+              activationCount={activationCount}
+              className="max-w-xl"
+            >
+              <div className="space-y-6">
+                <p className="text-xl sm:text-2xl font-semibold leading-[1.4] tracking-tight text-[#171717]">
+                  {leadStatement}
+                </p>
 
-              <div className="w-12 h-[2px] bg-[#D52E2E]" aria-hidden="true" />
+                <div className="w-12 h-[2px] bg-[#D52E2E]" aria-hidden="true" />
 
-              <p className="text-[15px] sm:text-base leading-[1.75] text-[#171717]/80">
-                {body}
-              </p>
-            </div>
+                <p className="text-[15px] sm:text-base leading-[1.75] text-[#171717]/80">
+                  {body}
+                </p>
+              </div>
+            </AnimatedAssociatedText>
 
             <div className="pt-4">
               <a

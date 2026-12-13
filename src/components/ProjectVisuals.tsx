@@ -112,7 +112,7 @@ export default function ProjectVisuals({ type }: ProjectVisualProps) {
         viewBox="0 0 560 340"
         className="w-full h-full object-cover"
         role="img"
-        aria-label="Creative typography-based brand identity composition for Unibrand to Brand"
+        aria-label="Creative typography-based brand identity composition for Un Brand to Brand"
       >
         <rect width="560" height="340" fill="#EAE6DC" />
 
@@ -134,7 +134,7 @@ export default function ProjectVisuals({ type }: ProjectVisualProps) {
           strokeWidth="1.5"
           style={{ fontFamily: 'Anton, Impact, sans-serif', fontSize: '58px', letterSpacing: '0.02em' }}
         >
-          UNI
+          UN
         </text>
         <text
           x="52"

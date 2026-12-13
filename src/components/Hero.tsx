@@ -4,16 +4,23 @@
  */
 
 import { useEffect, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Compass } from 'lucide-react';
 import { motion } from 'motion/react';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 export default function Hero() {
   const [heroSubtitle, setHeroSubtitle] = useState(PORTFOLIO_DATA.heroSubtitle);
   const [locationTag, setLocationTag] = useState(PORTFOLIO_DATA.locationTag);
   const [heroIntro, setHeroIntro] = useState(PORTFOLIO_DATA.heroIntro);
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -77,36 +84,40 @@ export default function Hero() {
             className="lg:col-span-7 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-3 mb-5">
-                <span
-                  className="inline-block w-5 h-[2px] bg-[#D52E2E]"
-                  aria-hidden="true"
-                />
-
-                <span className="font-mono-label text-xs tracking-[0.18em] text-[#171717] uppercase font-medium">
-                  {heroSubtitle}
-                </span>
-              </div>
+              <HeadingTriggerRow
+                icon={Compass}
+                label={heroSubtitle}
+                active={active}
+                triggerProps={triggerProps}
+                labelClassName="font-mono-label text-xs tracking-[0.18em] text-[#171717] uppercase font-medium"
+                className="mb-5"
+              />
 
               <h1 className="font-display uppercase leading-[0.88] tracking-tight text-[clamp(4.25rem,11vw,8.75rem)] mb-8">
-                <span className="block text-[#171717]">
+                <AnimatedHeadingLine active={active} shiftX={6} className="block text-[#171717]">
                   BUSINESS
-                </span>
+                </AnimatedHeadingLine>
 
-                <span className="block text-outline-ink">
+                <AnimatedHeadingLine active={active} shiftX={12} delay={0.04} className="block text-outline-ink">
                   WITH
-                </span>
+                </AnimatedHeadingLine>
 
-                <span className="block text-[#D52E2E]">
+                <AnimatedHeadingLine active={active} shiftX={18} delay={0.08} className="block text-[#D52E2E]">
                   INSIGHT.
-                </span>
+                </AnimatedHeadingLine>
               </h1>
             </div>
 
             <div className="max-w-xl pt-6 border-t border-[#D6D1C4] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/85">
-                {heroIntro}
-              </p>
+              <AnimatedAssociatedText
+                active={active}
+                activationCount={activationCount}
+                className="flex-1"
+              >
+                <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/85">
+                  {heroIntro}
+                </p>
+              </AnimatedAssociatedText>
 
               <a
                 href="#about"

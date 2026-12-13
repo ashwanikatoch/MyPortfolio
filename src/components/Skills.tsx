@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { SlidersHorizontal } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 type SkillGroup = {
   id: string;
@@ -11,10 +18,54 @@ type SkillGroup = {
   items: string[];
 };
 
+const DEFAULT_TOOLS_AND_ANALYTICS = ['Microsoft Excel', 'Power BI', 'Tableau'];
+const DEFAULT_POWER_SKILLS = [
+  'Team Coordination',
+  'Leadership',
+  'Problem Solving',
+  'Strategic Thinking',
+  'Adaptability',
+  'Time Management',
+];
+
+function buildSkillsCategories(
+  extraTools: string[] = [],
+  extraPowerSkills: string[] = []
+): SkillGroup[] {
+  const mergeUnique = (base: string[], extras: string[]) => {
+    const merged = [...base];
+    extras.forEach((item) => {
+      if (
+        item &&
+        !merged.some((existing) => existing.toLowerCase() === item.toLowerCase())
+      ) {
+        merged.push(item);
+      }
+    });
+    return merged;
+  };
+
+  return [
+    {
+      id: 'tools-and-analytics',
+      number: '01',
+      title: 'TOOLS AND ANALYTICS',
+      items: mergeUnique(DEFAULT_TOOLS_AND_ANALYTICS, extraTools),
+    },
+    {
+      id: 'power-skills',
+      number: '02',
+      title: 'POWER SKILLS',
+      items: mergeUnique(DEFAULT_POWER_SKILLS, extraPowerSkills),
+    },
+  ];
+}
+
 export default function Skills() {
-  const [categories, setCategories] = useState<SkillGroup[]>(
-    PORTFOLIO_DATA.skills.categories
+  const [categories, setCategories] = useState<SkillGroup[]>(() =>
+    buildSkillsCategories()
   );
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   useEffect(() => {
     async function loadSkills() {
@@ -23,34 +74,40 @@ export default function Skills() {
 
         if (snapshot.empty) return;
 
-        const grouped: Record<string, string[]> = {};
+        const toolsItems: string[] = [];
+        const powerItems: string[] = [];
 
         snapshot.docs.forEach((document) => {
           const data = document.data();
           const name = String(data.name ?? '').trim();
-          const category = String(data.category ?? 'Other').trim();
+          const rawCategory = String(
+            data.category ?? data['category '] ?? ''
+          )
+            .trim()
+            .toLowerCase();
 
           if (!name) return;
 
-          if (!grouped[category]) {
-            grouped[category] = [];
+          // Completely exclude Core Areas and Others
+          if (
+            rawCategory === 'core areas' ||
+            rawCategory === 'other' ||
+            rawCategory === 'others'
+          ) {
+            return;
           }
 
-          if (!grouped[category].includes(name)) {
-            grouped[category].push(name);
+          if (
+            rawCategory.includes('tool') ||
+            rawCategory.includes('analytic')
+          ) {
+            toolsItems.push(name);
+          } else if (rawCategory.includes('power')) {
+            powerItems.push(name);
           }
         });
 
-        const firebaseCategories: SkillGroup[] = Object.entries(grouped).map(
-          ([title, items], index) => ({
-            id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-            title,
-            number: String(index + 1).padStart(2, '0'),
-            items,
-          })
-        );
-
-        setCategories(firebaseCategories);
+        setCategories(buildSkillsCategories(toolsItems, powerItems));
       } catch (error) {
         console.error('Skills loading failed:', error);
       }
@@ -65,17 +122,25 @@ export default function Skills() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#171717]">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-block w-4 h-[2px] bg-[#D52E2E]" aria-hidden="true" />
-
-              <span className="font-mono-label text-xs tracking-[0.18em] text-[#D52E2E] uppercase font-semibold">
-                {PORTFOLIO_DATA.skills.sectionLabel}
-              </span>
-            </div>
+            <HeadingTriggerRow
+              icon={SlidersHorizontal}
+              label={PORTFOLIO_DATA.skills.sectionLabel}
+              active={active}
+              triggerProps={triggerProps}
+            />
 
             <h2 className="font-display uppercase leading-[0.88] tracking-tight text-[clamp(3.25rem,6.5vw,5.75rem)] text-[#171717]">
-              <span className="block">TOOLS &</span>
-              <span className="block text-[#D52E2E]">SKILLS.</span>
+              <AnimatedHeadingLine active={active} shiftX={6}>
+                TOOLS &
+              </AnimatedHeadingLine>
+              <AnimatedHeadingLine
+                active={active}
+                shiftX={12}
+                delay={0.04}
+                className="block text-[#D52E2E]"
+              >
+                SKILLS.
+              </AnimatedHeadingLine>
             </h2>
           </div>
         </div>
@@ -94,10 +159,8 @@ export default function Skills() {
               }}
               className={`py-10 sm:py-12 ${
                 idx % 2 === 0
-                  ? 'md:pr-10 md:border-r md:border-[#171717]/25'
+                  ? 'md:pr-10 md:border-r md:border-[#171717]/25 border-b md:border-b-0 border-[#171717]/25'
                   : 'md:pl-10'
-              } ${
-                idx < 2 ? 'border-b border-[#171717]/25' : ''
               } flex flex-col justify-between gap-6`}
             >
               <div className="space-y-4">
@@ -112,10 +175,19 @@ export default function Skills() {
                 </div>
 
                 <h3 className="font-display text-3xl sm:text-4xl tracking-wide uppercase text-[#171717]">
-                  {cat.title}
+                  <AnimatedHeadingLine
+                    active={active}
+                    shiftX={8}
+                    delay={idx * 0.04}
+                  >
+                    {cat.title}
+                  </AnimatedHeadingLine>
                 </h3>
 
-                {cat.items.length > 0 ? (
+                <AnimatedAssociatedText
+                  active={active}
+                  activationCount={activationCount}
+                >
                   <ul className="pt-2 space-y-2.5 border-t border-[#D6D1C4]">
                     {cat.items.map((item) => (
                       <li
@@ -127,11 +199,7 @@ export default function Skills() {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="pt-3 border-t border-[#D6D1C4] font-mono-label text-xs text-[#52504A]">
-                    No skills added yet.
-                  </p>
-                )}
+                </AnimatedAssociatedText>
               </div>
             </motion.div>
           ))}

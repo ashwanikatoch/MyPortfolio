@@ -168,7 +168,7 @@ export const PORTFOLIO_DATA = {
       {
         id: 'unibrand',
         number: '03',
-        title: 'UNIBRAND TO BRAND',
+        title: 'UN BRAND TO BRAND',
         category: 'MARKETING · BRANDING',
         description:
           'A product branding project focused on transforming an unbranded product into a marketable brand through brand identity, positioning and marketing strategies.',
@@ -203,28 +203,23 @@ export const PORTFOLIO_DATA = {
     sectionLabel: 'CAPABILITIES',
     categories: [
       {
-        id: 'finance-business',
+        id: 'tools-and-analytics',
         number: '01',
-        title: 'FINANCE & BUSINESS',
-        items: [],
+        title: 'TOOLS AND ANALYTICS',
+        items: ['Microsoft Excel', 'Power BI', 'Tableau'],
       },
       {
-        id: 'business-analytics',
+        id: 'power-skills',
         number: '02',
-        title: 'BUSINESS ANALYTICS',
-        items: [],
-      },
-      {
-        id: 'marketing-research',
-        number: '03',
-        title: 'MARKETING & RESEARCH',
-        items: [],
-      },
-      {
-        id: 'technical-digital',
-        number: '04',
-        title: 'TECHNICAL & DIGITAL TOOLS',
-        items: [],
+        title: 'POWER SKILLS',
+        items: [
+          'Team Coordination',
+          'Leadership',
+          'Problem Solving',
+          'Strategic Thinking',
+          'Adaptability',
+          'Time Management',
+        ],
       },
     ] as SkillCategory[],
   },

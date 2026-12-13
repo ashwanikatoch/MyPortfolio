@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { GraduationCap } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 type EducationItem = {
   id: string;
@@ -22,6 +29,7 @@ export default function Education() {
       indexLabel: item.indexLabel,
     }))
   );
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   useEffect(() => {
     async function loadEducation() {
@@ -69,22 +77,30 @@ export default function Education() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#171717]">
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-block w-4 h-[2px] bg-[#D52E2E]" aria-hidden="true" />
-              <span className="font-mono-label text-xs tracking-[0.18em] text-[#D52E2E] uppercase font-semibold">
-                {PORTFOLIO_DATA.education.sectionLabel}
-              </span>
-            </div>
+            <HeadingTriggerRow
+              icon={GraduationCap}
+              label={PORTFOLIO_DATA.education.sectionLabel}
+              active={active}
+              triggerProps={triggerProps}
+            />
 
             <h2 className="font-display uppercase leading-[0.9] tracking-tight text-[clamp(3rem,6vw,5.25rem)] text-[#171717]">
-              {PORTFOLIO_DATA.education.heading}
+              <AnimatedHeadingLine active={active} shiftX={8}>
+                {PORTFOLIO_DATA.education.heading}
+              </AnimatedHeadingLine>
             </h2>
           </div>
 
           <div className="lg:col-span-6 lg:flex lg:items-end lg:justify-end">
-            <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/80 max-w-md">
-              {PORTFOLIO_DATA.education.intro}
-            </p>
+            <AnimatedAssociatedText
+              active={active}
+              activationCount={activationCount}
+              className="max-w-md"
+            >
+              <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/80">
+                {PORTFOLIO_DATA.education.intro}
+              </p>
+            </AnimatedAssociatedText>
           </div>
         </div>
 

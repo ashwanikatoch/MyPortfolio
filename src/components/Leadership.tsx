@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { Users } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 type LeadershipItem = {
   id: string;
@@ -17,6 +24,7 @@ export default function Leadership() {
   const [items, setItems] = useState<LeadershipItem[]>(
     PORTFOLIO_DATA.leadership.items
   );
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   useEffect(() => {
     const fetchLeadership = async () => {
@@ -55,21 +63,36 @@ export default function Leadership() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-block w-4 h-[2px] bg-[#D52E2E]" aria-hidden="true" />
-              <span className="font-mono-label text-xs tracking-[0.18em] text-[#D52E2E] uppercase font-semibold">
-                {PORTFOLIO_DATA.leadership.sectionLabel}
-              </span>
-            </div>
+            <HeadingTriggerRow
+              icon={Users}
+              label={PORTFOLIO_DATA.leadership.sectionLabel}
+              active={active}
+              triggerProps={triggerProps}
+            />
 
             <h2 className="font-display uppercase leading-[0.9] tracking-tight text-[clamp(3rem,6vw,5.5rem)] text-[#171717] mb-6">
-              <span className="block">BEYOND</span>
-              <span className="block text-[#D52E2E]">ACADEMICS.</span>
+              <AnimatedHeadingLine active={active} shiftX={6}>
+                BEYOND
+              </AnimatedHeadingLine>
+              <AnimatedHeadingLine
+                active={active}
+                shiftX={12}
+                delay={0.04}
+                className="block text-[#D52E2E]"
+              >
+                ACADEMICS.
+              </AnimatedHeadingLine>
             </h2>
 
-            <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/80 max-w-md">
-              {PORTFOLIO_DATA.leadership.intro}
-            </p>
+            <AnimatedAssociatedText
+              active={active}
+              activationCount={activationCount}
+              className="max-w-md"
+            >
+              <p className="text-[15px] sm:text-base leading-[1.7] text-[#171717]/80">
+                {PORTFOLIO_DATA.leadership.intro}
+              </p>
+            </AnimatedAssociatedText>
           </div>
 
           <div className="lg:col-span-7 border-t border-[#171717] divide-y divide-[#171717]/25">

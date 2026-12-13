@@ -68,7 +68,7 @@ const fieldConfig: Record<string, FieldConfig[]> = {
   ],
   skills: [
     { key: "name", label: "Skill Name" },
-    { key: "category", label: "Category", placeholder: "Core Areas / Tools & Analytics" },
+    { key: "category", label: "Category", placeholder: "Tools and Analytics / Power Skills" },
   ],
   leadership: [
     { key: "role", label: "Position / Role" },

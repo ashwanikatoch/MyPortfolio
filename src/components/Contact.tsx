@@ -4,11 +4,17 @@
  */
 
 import { useState, useEffect, type FormEvent } from 'react';
-import { ArrowUpRight, Mail, Phone, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone, Linkedin, Send } from 'lucide-react';
 import { motion } from 'motion/react';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  AnimatedAssociatedText,
+  AnimatedHeadingLine,
+  HeadingTriggerRow,
+  useHeadingInteraction,
+} from './InteractiveHeading';
 
 interface FormState {
   name: string;
@@ -34,6 +40,7 @@ const DEFAULT_CONTACT = {
 export default function Contact() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [error, setError] = useState<string | null>(null);
+  const { active, activationCount, triggerProps } = useHeadingInteraction();
 
   const [contact, setContact] = useState(DEFAULT_CONTACT);
 
@@ -104,22 +111,36 @@ export default function Contact() {
             className="lg:col-span-6 space-y-8"
           >
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="inline-block w-4 h-[2px] bg-[#D52E2E]" />
-
-                <span className="font-mono-label text-xs tracking-[0.18em] text-[#D52E2E] uppercase font-semibold">
-                  GET IN TOUCH
-                </span>
-              </div>
+              <HeadingTriggerRow
+                icon={Send}
+                label="GET IN TOUCH"
+                active={active}
+                triggerProps={triggerProps}
+              />
 
               <h2 className="font-display uppercase leading-[0.88] tracking-tight text-[clamp(3.5rem,8vw,6.75rem)] text-[#171717] mb-6">
-                <span className="block">LET'S</span>
-                <span className="block text-[#D52E2E]">CONNECT.</span>
+                <AnimatedHeadingLine active={active} shiftX={6}>
+                  LET'S
+                </AnimatedHeadingLine>
+                <AnimatedHeadingLine
+                  active={active}
+                  shiftX={12}
+                  delay={0.04}
+                  className="block text-[#D52E2E]"
+                >
+                  CONNECT.
+                </AnimatedHeadingLine>
               </h2>
 
-              <p className="text-lg sm:text-xl leading-[1.55] text-[#171717]/85 max-w-md">
-                {PORTFOLIO_DATA.contact.supportingText}
-              </p>
+              <AnimatedAssociatedText
+                active={active}
+                activationCount={activationCount}
+                className="max-w-md"
+              >
+                <p className="text-lg sm:text-xl leading-[1.55] text-[#171717]/85">
+                  {PORTFOLIO_DATA.contact.supportingText}
+                </p>
+              </AnimatedAssociatedText>
             </div>
 
             <div className="pt-8 border-t border-[#171717] space-y-6 max-w-md">
