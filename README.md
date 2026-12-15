@@ -72,25 +72,25 @@ Personal editorial portfolio for **Ashwani Chand Katoch** — MBA student focuse
 ```text
 MyPortfolio/
 ├── .github/
-│   ├── assets/                 # Animated SVG banners & architecture graphics for README
-│   └── workflows/deploy.yml    # Automated GitHub Pages CI/CD pipeline
+│   ├── assets/                 
+│   └── workflows/deploy.yml    
 ├── public/
-│   └── images/                 # Profile photography served via BASE_URL
+│   └── images/                
 ├── src/
 │   ├── admin/
-│   │   ├── AdminDashboard.tsx  # Live Firestore CRUD editor
-│   │   └── AdminLogin.tsx      # Firebase Auth sign-in gate
+│   │   ├── AdminDashboard.tsx  
+│   │   └── AdminLogin.tsx      
 │   ├── components/
-│   │   ├── InteractiveHeading.tsx  # Hover & touch-reactive editorial heading system
-│   │   ├── ProjectVisuals.tsx      # Bespoke geometric SVG artwork per case study
+│   │   ├── InteractiveHeading.tsx 
+│   │   ├── ProjectVisuals.tsx      
 │   │   ├── Hero.tsx · About.tsx · Education.tsx · Leadership.tsx
 │   │   └── Certifications.tsx · SelectedWork.tsx · Skills.tsx · Contact.tsx · Footer.tsx
-│   ├── data/portfolioData.ts   # Typed fallback content & navigation config
-│   ├── firebase.ts             # Firebase app, Auth, Firestore & Storage setup
-│   └── App.tsx                 # Hash-routed switch (#/admin vs public portfolio)
+│   ├── data/portfolioData.ts  
+│   ├── firebase.ts             
+│   └── App.tsx                 
 ├── index.html
 ├── package.json
-└── vite.config.ts              # Configured with base: '/MyPortfolio/'
+└── vite.config.ts              
 ```
 
 ---
