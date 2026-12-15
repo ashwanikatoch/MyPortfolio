@@ -29,7 +29,7 @@
 
 ## `01 /` EDITORIAL OVERVIEW
 
-Personal editorial portfolio for **Ashwani Chand Katoch** — MBA student focused on **Finance, Business Analytics, Marketing, and Management**. Built with a Swiss-editorial design system (**Ivory `#F3F1EA`**, **Charcoal Ink `#171717`**, and **Crimson `#D52E2E`**), interactive motion typography, live **Cloud Firestore** content sync, and a hash-routed **`#/admin`** CMS workspace.
+Personal editorial portfolio for **Ashwani Chand Katoch** — MBA student focused on **Finance, Business Analytics, Marketing, and Management**. 
 
 - **Live Site:** [ashwanikatoch.github.io/MyPortfolio](https://ashwanikatoch.github.io/MyPortfolio/)
 
@@ -95,35 +95,6 @@ MyPortfolio/
 
 ---
 
-## `05 /` LOCAL DEVELOPMENT
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/ashwanikatoch/MyPortfolio.git
-cd MyPortfolio
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the local dev server (http://localhost:3000/MyPortfolio/)
-npm run dev
-
-# 4. Type-check & build for production
-npm run lint
-npm run build
-```
-
----
-
-## `06 /` DEPLOYMENT
-
-Pushing to `main` automatically triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-
-1. Installs exact dependencies on **Node.js 22** via `npm ci` (backed by `package-lock.json`).
-2. Builds the Vite bundle with `base: '/MyPortfolio/'` into `./dist`.
-3. Publishes to **GitHub Pages** at `https://ashwanikatoch.github.io/MyPortfolio/`.
-
----
 
 <div align="center">
   <sub>CRAFTED BY <strong>ASHWANI CHAND KATOCH</strong> · <a href="https://linkedin.com/in/ashwani-chand-katoch">LINKEDIN</a> · <a href="mailto:ashwanichand04@gmail.com">EMAIL</a></sub>
