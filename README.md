@@ -32,8 +32,6 @@
 Personal editorial portfolio for **Ashwani Chand Katoch** — MBA student focused on **Finance, Business Analytics, Marketing, and Management**. Built with a Swiss-editorial design system (**Ivory `#F3F1EA`**, **Charcoal Ink `#171717`**, and **Crimson `#D52E2E`**), interactive motion typography, live **Cloud Firestore** content sync, and a hash-routed **`#/admin`** CMS workspace.
 
 - **Live Site:** [ashwanikatoch.github.io/MyPortfolio](https://ashwanikatoch.github.io/MyPortfolio/)
-- **Admin CMS:** [ashwanikatoch.github.io/MyPortfolio/#/admin](https://ashwanikatoch.github.io/MyPortfolio/#/admin)
-- **Design System:** `Anton` display headlines · `Plus Jakarta Sans` editorial copy · `IBM Plex Mono` metadata
 
 ---
 
